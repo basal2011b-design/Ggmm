@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ديوان العرب | باسل الحارثي</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap');
+
+    :root {
+      --bg-dark: #0a0a0c;
+      --card-bg: #141418;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dim: rgba(212, 175, 55, 0.15);
+      --text-main: #f5f5f7;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at top center, rgba(212, 175, 55, 0.08), transparent 50%);
+      color: var(--text-main);
+      font-family: 'Tajawal', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    /* الهيدر الملكي */
+    header {
+      text-align: center;
+      padding: 45px 20px 30px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .ornament {
+      color: var(--gold);
+      font-size: 22px;
+      letter-spacing: 6px;
+      margin-bottom: 8px;
+    }
+
+    header h1 {
+      font-family: 'Amiri', serif;
+      font-size: 38px;
+      color: var(--gold);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 15px rgba(212, 175, 55, 0.25);
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* أدوات البحث والتصفية */
+    .controls {
+      max-width: 800px;
+      margin: 25px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: var(--card-bg);
+      color: white;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+    }
+
+    .random-btn {
+      padding: 0 18px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      background: var(--gold-dim);
+      color: var(--gold);
+      font-family: 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .random-btn:hover {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+    }
+
+    .cat-btn {
+      padding: 7px 16px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .cat-btn.active {
+      background: var(--gold);
+      color: var(--bg-dark);
+      border-color: var(--gold);
+    }
+
+    .stats-bar {
+      max-width: 800px;
+      margin: 0 auto 15px;
+      padding: 0 22px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* بطاقات القصائد */
+    .poems-list {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .poem-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 20px;
+      padding: 26px 22px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .poem-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+
+    .poem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 12px;
+    }
+
+    .poet-name {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .poem-cat {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+    }
+
+    .verses {
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      line-height: 2.1;
+      text-align: center;
+      color: var(--gold-light);
+      white-space: pre-line;
+      margin-bottom: 20px;
+    }
+
+    .poem-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .poem-title {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--gold-dim);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="ornament">❖ ❖ ❖</div>
+    <h1>ديوان روائع الشعر العربي</h1>
+    <p>مختارات من عيون القصائد والحكم • إعداد: باسل عبدالرحمن الحارثي</p>
+  </header>
+
+  <section class="controls">
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="ابحث باسم الشاعر أو كلمة من القصيدة..." oninput="filterPoems()">
+      <button class="random-btn" onclick="showRandomPoem()">قصيدة عشوائية ✨</button>
+    </div>
+
+    <div class="categories">
+      <button class="cat-btn active" onclick="setCategory('الكل', this)">الكل</button>
+      <button class="cat-btn" onclick="setCategory('فخر وحماسة', this)">فخر وحماسة</button>
+      <button class="cat-btn" onclick="setCategory('حكمة', this)">حكمة</button>
+      <button class="cat-btn" onclick="setCategory('غزل', this)">غزل</button>
+      <button class="cat-btn" onclick="setCategory('نبطي', this)">شعر نبطي</button>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <span>عدد القصائد المعروضة: <strong id="countDisplay" style="color: var(--gold);">0</strong></span>
+    <span>اضغط "نسخ الأبيات" لمشاركتها</span>
+  </div>
+
+  <main class="poems-list" id="poemsContainer"></main>
+
+  <footer>
+    تصميم وبرمجة: باسل عبدالرحمن الحارثي • بيشة
+  </footer>
+
+  <script>
+    // مكتبة القصائد (تقدر تكرر نفس القالب وتضيف 100 قصيدة أو أكثر بسهولة)
+    const poems = [
+      {
+        poet: "أبو الطيب المتنبي",
+        title: "على قدر أهل العزم",
+        category: "فخر وحماسة",
+        verses: "عَلى قَدرِ أَهلِ العَزمِ تَأتي العَزائِمُ *** وَتَأتي عَلى قَدرِ الكِرامِ المَكارِمُ\nوَتَعظُمُ في عَينِ الصَغيرِ صِغارُها *** وَتَصغُرُ في عَينِ العَظيمِ العَظائِمُ"
+      },
+      {
+        poet: "أبو الطيب المتنبي",
+        title: "الخيل والليل والبيداء",
+        category: "فخر وحماسة",
+        verses: "الخَيلُ وَاللَيلُ وَالبَيداءُ تَعرِفُني *** وَالسَيفُ وَالرُمحُ وَالقِرطاسُ وَالقَلَمُ\nأَنا الَّذي نَظَرَ الأَعمى إِلى أَدَبي *** وَأَسمَعَت كَلِماتي مَن بِهِ صَمَمُ"
+      },
+      {
+        poet: "الإمام الشافعي",
+        title: "دع الأيام تفعل ما تشاء",
+        category: "حكمة",
+        verses: "دَعِ الأَيّامَ تَفعَلُ ما تَشاءُ *** وَطِب نَفساً إِذا حَكَمَ القَضاءُ\nوَلا تَجزَع لِحادِثَةِ اللَيالي *** فَما لِحَوادِثِ الدُنيا بَقاءُ"
+      },
+      {
+        poet: "عنترة بن شداد",
+        title: "لا تسقني ماء الحياة بذلة",
+        category: "فخر وحماسة",
+        verses: "لا تَسقِني ماءَ الحَياةِ بِذِلَّةٍ *** بَل فَاسقِني بِالعِزِّ كَأسَ الحَنظَلِ\nماءُ الحَياةِ بِذِلَّةٍ كَجَهَنَّمٍ *** وَجَهَنَّمٌ بِالعِزِّ أَطيَبُ مَنزِلِ"
+      },
+      {
+        poet: "امرؤ القيس",
+        title: "معلقة امرؤ القيس",
+        category: "غزل",
+        verses: "قِفا نَبكِ مِن ذِكرى حَبيبٍ وَمَنزِلِ *** بِسِقطِ اللِّوى بَينَ الدَّخولِ فَحَومَلِ\nمِكَرٍّ مِفَرٍّ مُقبِلٍ مُدبِرٍ مَعاً *** كَجُلمودِ صَخرٍ حَطَّهُ السَّيلُ مِن عَلِ"
+      },
+      {
+        poet: "الأمير خالد الفيصل",
+        title: "من بادي الوقت",
+        category: "نبطي",
+        verses: "من بادي الوقت هذا طبع الأيّامي *** عذبات الأيّام ما تمدي لياليها\nحلو الليالي توارى مثل الأحلامي *** مخطور عنّي عجاج الوقت يخفيها"
+      },
+      {
+        poet: "الأمير بدر بن عبدالمحسن",
+        title: "ليت الشوارع تجمع اثنين",
+        category: "نبطي",
+        verses: "ليت الشوارع تجمع اثنين صدفة *** لا صار شبّاك المواعيد مجفي\nيا بنت توّ الليل ما راح نصفه *** يا بنت بعض اللي مضى منك يكفي"
+      },
+      {
+        poet: "طلال الرشيد",
+        title: "يا صاحبي ما هقيت",
+        category: "نبطي",
+        verses: "يا صاحبي ما هقيت إن الزمن قاسي *** لين شفت الوفا في هالزمن نادر\nما كل من يضحك بوجهك له إحساسي *** بعض الضحك يخفي وراه الخناجر"
+      },
+      {
+        poet: "أبو فراس الحمداني",
+        title: "أراك عصي الدمع",
+        category: "غزل",
+        verses: "أَراكَ عَصِيَّ الدَّمعِ شيمَتُكَ الصَّبرُ *** أَما لِلهَوى نَهيٌ عَلَيكَ وَلا أَمرُ\nبَلى أَنا مُشتاقٌ وَعِندِيَ لَوعَةٌ *** وَلَكِنَّ مِثلي لا يُذاعُ لَهُ سِرُّ"
+      },
+      {
+        poet: "زهير بن أبي سلمى",
+        title: "ومن لا يصانع في أمور كثيرة",
+        category: "حكمة",
+        verses: "وَمَن لا يُصانِع في أُمورٍ كَثيرَةٍ *** يُضَرَّس بِأَنيابٍ وَيوطَأ بِمَنسِمِ\nوَمَن يَجعَلِ المَعروفَ مِن دونِ عِرضِهِ *** يَفِرهُ وَمَن لا يَتَّقِ الشَّتمَ يُشتَمِ"
+      },
+      {
+        poet: "إيليا أبو ماضي",
+        title: "كن جميلاً",
+        category: "حكمة",
+        verses: "أَيُّهَذا الشّاكي وَما بِكَ داءٌ *** كَيفَ تَغدو إِذا غَدَوتَ عَليلا\nوَالَّذي نَفسُهُ بِغَيرِ جَمالٍ *** لا يَرى في الوُجودِ شَيئاً جَميلا"
+      },
+      {
+        poet: "قيس بن الملوح",
+        title: "أمر على الديار",
+        category: "غزل",
+        verses: "أَمُرُّ عَلى الدِيارِ دِيارِ لَيلى *** أُقَبِّلُ ذا الجِدارَ وَذا الجِدارا\nوَما حُبُّ الدِيارِ شَغَفنَ قَلبي *** وَلَكِن حُبُّ مَن سَكَنَ الدِيارا"
+      },
+      {
+        poet: "الشافعي",
+        title: "نعيب زماننا والعيب فينا",
+        category: "حكمة",
+        verses: "نَعيبُ زَمانَنا وَالعَيبُ فينا *** وَما لِزَمانِنا عَيبٌ سِوانا\nوَنَهجو ذا الزَمانِ بِغَيرِ ذَنبٍ *** وَلَو نَطَقَ الزَمانُ لَنا هَجانا"
+      },
+      {
+        poet: "عمرو بن كلثوم",
+        title: "ألا هبي بصحنك",
+        category: "فخر وحماسة",
+        verses: "إِذا بَلَغَ الفِطامَ لَنا صَبِيٌّ *** تَخِرُّ لَهُ الجَبابِرُ ساجِدينا\nمَلَأنا البَرَّ حَتّى ضاقَ عَنّا *** وَظَهرَ البَحرِ نَملَؤُهُ سَفينا"
+      },
+      {
+        poet: "محمد بن فطيس",
+        title: "البارحة ربي كتب لي ومريت",
+        category: "نبطي",
+        verses: "البارحة ربي كتب لي ومريت *** دربٍ عليه بروق الأحباب لاحت\nجيت المكان اللي جمعنا وخفيت *** وقامت جروحي للجوارح وصاحت"
+      },
+            {
+        poet: "أبو الطيب المتنبي",
+        title: "واحر قلباه",
+        category: "فخر وحماسة",
+        verses: "واحَرَّ قَلباهُ مِمَّن قَلبُهُ شَبِمُ *** وَمَن بِجِسمي وَحالي عِندَهُ سَقَمُ\nما لي أُكَتِّمُ حُبّاً قَد بَرى جَسَدي *** وَتَدَّعي حُبَّ سَيفِ الدَولَةِ الأُمَمُ"
+      },
+      {
+        poet: "أبو الطيب المتنبي",
+        title: "إذا رأيت نيوب الليث بارزة",
+        category: "حكمة",
+        verses: "إِذا رَأَيتَ نُيوبَ اللَيثِ بارِزَةً *** فَلا تَظُنَّنَّ أَنَّ اللَيثَ مُبتَسِمُ\nوَمُهجَتي مُهجَتي في هَمِّ صاحِبِها *** يُشاكِهُ الجِسمَ في حَالاتِهِ الأَلَمُ"
+      },
+      {
+        poet: "الإمام الشافعي",
+        title: "تغرب عن الأوطان",
+        category: "حكمة",
+        verses: "تَغَرَّب عَنِ الأَوطانِ في طَلَبِ العُلى *** وَسافِر فَفِي الأَسفارِ خَمسُ فَوائِدِ\nتَفَرُّجُ هَمٍّ، وَاكتِسابُ مَعيشَةٍ *** وَعِلمٌ، وَآدابٌ، وَصُحبَةُ ماجِدِ"
+      },
+      {
+        poet: "الإمام علي بن أبي طالب",
+        title: "الناس كالناس",
+        category: "حكمة",
+        verses: "النّاسُ كَالنّاسِ مِن ذا الدّهرِ كُلّهُمُ *** وَما بَعضُهُمُ بِأَفضَلَ مِن بَعضِ\nوَلَكِنَّما التَّفاضُلُ بِالعُقولِ *** وَبِالأَخلاقِ لا بِالمالِ وَالعَرضِ"
+      },
+      {
+        poet: "عنترة بن شداد",
+        title: "ولقد ذكرتك والرماح نواهل",
+        category: "فخر وحماسة",
+        verses: "وَلَقَد ذَكَرتُكِ وَالرِّماحُ نَواهِلٌ *** مِنّي وَبيضُ الهِندِ تَقطُرُ مِن دَمي\nفَوَدَدتُ تَقبيلَ السُّيوفِ لِأَنَّها *** لَمَعَت كَبارِقِ ثَغرِكِ المُتَبَسِّمِ"
+      },
+      {
+        poet: "طرفة بن العبد",
+        title: "ستبدي لك الأيام",
+        category: "حكمة",
+        verses: "سَتُبدي لَكَ الأَيّامُ ما كُنتَ جاهِلاً *** وَيَأتيكَ بِالأَخبارِ مَن لَم تُزَوِّدِ\nوَيَأتيكَ بِالأَخبارِ مَن لَم تَبِع لَهُ *** بَتاتاً وَلَم تَضرِب لَهُ وَقتَ مَوعِدِ"
+      },
+      {
+        poet: "الأعشى",
+        title: "ودع هريرة إن الركب مرتحل",
+        category: "غزل",
+        verses: "وَدِّع هُرَيرَةَ إِنَّ الرَّكبَ مُرتَحِلُ *** وَهَل تُطيقُ وَداعاً أَيُّها الرَّجُلُ\nغَرّاءُ فَرعاءُ مَصقولٌ عَوارِضُها *** تَمشي الهُوَينا كَما يَمشي الوَجي الوَحِلُ"
+      },
+      {
+        poet: "أبو فراس الحمداني",
+        title: "سيذكرني قومي",
+        category: "فخر وحماسة",
+        verses: "سَيَذكُرُني قَومي إِذا جَدَّ جِدُّهُمُ *** وَفي اللَيلَةِ الظَلماءِ يُفتَقَدُ البَدرُ\nوَلَو شِئتُ لَم أَقعُد عَنِ المَجدِ ساعَةً *** وَلَكِنَّ أَيّاماً تَتَابَعُ وَالدَّهرُ"
+      },
+      {
+        poet: "ابن زيدون",
+        title: "أضحى التنائي بديلاً عن تدانينا",
+        category: "غزل",
+        verses: "أَضحى التَّنائي بَديلاً عَن تَدانينا *** وَنابَ عَن طِيبِ لُقيانا تَجافينا\nأَلا وَقَد حانَ صُبحُ البَينِ صَبَّحَنا *** حَينٌ فَقامَ بِنَا لِلحَينِ ناعينا"
+      },
+      {
+        poet: "جرير",
+        title: "إن العيون التي في طرفها حور",
+        category: "غزل",
+        verses: "إِنَّ العُيونَ الَّتي في طَرفِها حَوَرٌ *** قَتَلنَنا ثُمَّ لَم يُحيِينَ قَتلانا\nيَصرَعنَ ذا اللُّبِّ حَتّى لا حِراكَ بِهِ *** وَهُنَّ أَضعَفُ خَلقِ اللَهِ أَركانا"
+      },
+      {
+        poet: "البحتري",
+        title: "صنت نفسي عما يدنس نفسي",
+        category: "فخر وحماسة",
+        verses: "صُنتُ نَفسي عَمّا يُدَنِّسُ نَفسي *** وَتَرَفَّعتُ عَن جَدا كُلِّ جِبسِ\nوَتَماسَكتُ حينَ زَعزَعَني الدَّهرُ *** التِماساً مِنّي لِتَعسَةِ نَكسي"
+      },
+      {
+        poet: "محمود سامي البارودي",
+        title: "إذا المرء لم يدنس من اللؤم عرضه",
+        category: "حكمة",
+        verses: "إِذا المَرءُ لَم يُدَنَّس مِنَ اللُّؤمِ عِرضُهُ *** فَكُلُّ رِداءٍ يَرتَديهِ جَميلُ\nوَإِن هُوَ لَم يَحمِل عَلى النَّفسِ ضَيمَها *** فَلَيسَ إِلى حُسنِ الثَّناءِ سَبيلُ"
+      },
+      {
+        poet: "أحمد شوقي",
+        title: "قم للمعلم وفه التبجيلا",
+        category: "حكمة",
+        verses: "قُم لِلمُعَلِّمِ وَفِّهِ التَبجيلا *** كادَ المُعَلِّمُ أَن يَكونَ رَسولا\nأَعَلِمتَ أَشَرَفَ أَو أَجَلَّ مِنَ الَّذي *** يَبني وَيُنشِئُ أَنفُساً وَعُقولا"
+      },
+      {
+        poet: "حافظ إبراهيم",
+        title: "أنا البحر في أحشائه الدر كامن",
+        category: "فخر وحماسة",
+        verses: "أَنا البَحرُ في أَحشائِهِ الدُرُّ كامِنٌ *** فَهَل سَأَلوا الغَوّاصَ عَن صَدَفاتي\nفَيا وَيحَكُم أَبلى وَتَبلى مَحاسِني *** وَمِنكُم وَإِن عَزَّ الدَّواءُ أَساتي"
+      },
+      {
+        poet: "الأمير خالد الفيصل",
+        title: "فز لها",
+        category: "نبطي",
+        verses: "فز لها ياللي تبي المجد والعلوم الغانمه *** والوفا والطيب لاهل الوفا ما ينتهي\nالليالي ما تسرّك على طول الدوامه *** والليالي ما تدوّم على حالٍ بلي"
+      },
+      {
+        poet: "الأمير بدر بن عبدالمحسن",
+        title: "البدر",
+        category: "نبطي",
+        verses: "في سماء الليل نجمٍ يضوي بعيونك *** والوفا طبعك ولا يختلف يومي معاك\nكل حرفٍ خطّه الخافق يغنّي في جنونك *** والغلا يمشي بدمّي ما يدوّر عن سواك"
+      },
+      {
+        poet: "سعد علوش",
+        title: "أنا لا جيت أكتب",
+        category: "نبطي",
+        verses: "أنا لا جيت أكتب للشعر معناه *** ألقى القصيد يطيح قدام عيني\nأرقى على روس الجبال بوفاه *** وأشوف في حرفي ضيا يهتيني"
+      },
+      {
+        poet: "خلف بن هذال",
+        title: "يا صاحبي",
+        category: "نبطي",
+        verses: "يا صاحبي لا ضاق صدرك من الوقت *** خذها نصيحه من مجرّب وعارف\nالدنيا ما تصفى على طول لا ذقت *** حلوها مرّها في الليالي مخالف"
+      },
+      {
+        poet: "بدر السبيعي",
+        title: "عز النفس",
+        category: "نبطي",
+        verses: "عزّت النفس ما هي بالهوان تذل *** واللي يبي العز يرقى فوق هاماتها\nالطيب ساس الرجال ولا يجي بالزل *** والمرجله في المواقف بان غاياتها"
+      },
+      {
+        poet: "مرزوق الروقي",
+        title: "الكرم والشجاعة",
+        category: "نبطي",
+        verses: "أهل الكرم لا جات للحيل وقفات *** يبدون في الميقاف قبل المناديب\nوالطيب فيهم عاده من قديمات *** ما هو تصنّع لا ولا هو مكاذيب"
+      },
+      {
+        poet: "متنبي الشعر النبطي",
+        title: "صبر جميل",
+        category: "نبطي",
+        verses: "الصبر مفتاح الفرج عند الشدايد *** واللي صبر نال الذي كان يرجيه\nما يضيع حقٍ دونه العزم ساند *** والليل مهما طال لا بد يجليه"
+      },
+      {
+        poet: "المتنبي",
+        title: "على قدر أهل العزم - تتمة",
+        category: "فخر وحماسة",
+        verses: "وَتَعظُمُ في عَينِ الصَغيرِ صِغارُها *** وَتَصغُرُ في عَينِ العَظيمِ العَظائِمُ\nيُكَلِّفُ سَيفَ الدَولَةِ الجَيشُ هَمَّهُ *** وَقَد عَجَزَت عَنهُ الجُيوشُ الخَضارِمُ"
+      },
+      {
+        poet: "الشافعي",
+        title: "يخاطبني السفيه",
+        category: "حكمة",
+        verses: "يُخاطِبُني السَفيهُ بِكُلِّ قُبحٍ *** فَأَكرَهُ أَن أَكونَ لَهُ مُجيبا\nيَزيدُ سَفاهَةً فَأَزيدُ حِلماً *** كَعودٍ زادَهُ الإِحراقُ طيبا"
+      },
+      {
+        poet: "قيس بن الملوح",
+        title: "أحن إلى ذكراك",
+        category: "غزل",
+        verses: "أَحِنُّ إِلى ذِكراكِ في كُلِّ لَيلَةٍ *** وَيَرجِفُ قَلبي مِن حَنينٍ وَمِن وَجدِ\nفَما لَيلَةٌ تَمضي بِغَيرِ لِقائِكُم *** بِأَطوَلَ مِن يَومٍ يَمُرُّ بِلا وَعدِ"
+      },
+      {
+        poet: "طلال الرشيد",
+        title: "عزاه",
+        category: "نبطي",
+        verses: "عزاه يا قلبٍ تزايد همومه *** من عقب ما كانت لياليه أفراح\nالوقت دوّار وتختلف علومه *** واللي بقى في القلب ذكرى وجراح"
+      }
+
+      
+    ];
+
+    let currentCategory = 'الكل';
+
+    function renderPoems(list) {
+      const container = document.getElementById('poemsContainer');
+      const countDisplay = document.getElementById('countDisplay');
+      container.innerHTML = '';
+      countDisplay.textContent = list.length;
+
+      if (list.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color:#9ca3af; padding:30px;">لا توجد قصيدة مطابقة لبحثك..</p>';
+        return;
+      }
+
+      list.forEach((p, index) => {
+        const card = document.createElement('div');
+        card.className = 'poem-card';
+        card.innerHTML = `
+          <div class="poem-header">
+            <span class="poet-name">${p.poet}</span>
+            <span class="poem-cat">${p.category}</span>
+          </div>
+          <div class="verses">${p.verses}</div>
+          <div class="poem-footer">
+            <span class="poem-title">قصيدة: ${p.title}</span>
+            <button class="copy-btn" onclick="copyPoem(${index}, this)">نسخ الأبيات</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterPoems();
+    }
+
+    function filterPoems() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = poems.filter(p => {
+        const matchesCat = currentCategory === 'الكل' || p.category === currentCategory;
+        const matchesSearch = p.poet.toLowerCase().includes(query) || 
+                              p.verses.toLowerCase().includes(query) || 
+                              p.title.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+      renderPoems(filtered);
+    }
+
+    function showRandomPoem() {
+      const random = poems[Math.floor(Math.random() * poems.length)];
+      renderPoems([random]);
+    }
+
+    function copyPoem(index, btn) {
+      const p = poems[index];
+      const text = `${p.verses}\n\n— ${p.poet}`;
+      navigator.clipboard.writeText(text);
+      const oldText = btn.textContent;
+      btn.textContent = "تم النسخ ✓";
+      setTimeout(() => btn.textContent = oldText, 1500);
+    }
+
+    renderPoems(poems);
+  </script>
+
+</body>
+</html>
